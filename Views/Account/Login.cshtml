@@ -1,0 +1,34 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "登入";
+}
+
+<section class="auth-shell">
+    <div class="auth-intro">
+        <span class="eyebrow">Sign In</span>
+        <h1>登入人力資料庫</h1>
+        <p>登入後即可管理員工資料、上傳 Excel，以及輸出 Word / Excel 報表。</p>
+    </div>
+    <div class="form-card">
+        <form asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="mb-3">
+                <label asp-for="UserName" class="form-label"></label>
+                <input asp-for="UserName" class="form-control form-control-lg" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control form-control-lg" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 btn-lg">登入系統</button>
+            <p class="switch-link">還沒有帳號？ <a asp-action="Register">前往註冊</a></p>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

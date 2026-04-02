@@ -1,0 +1,11 @@
+.vs/
+bin/
+obj/
+
+*.user
+*.suo
+
+hrdatabase.db-shm
+hrdatabase.db-wal
+
+.DS_Store

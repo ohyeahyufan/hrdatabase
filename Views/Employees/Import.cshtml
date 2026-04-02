@@ -1,0 +1,37 @@
+@model ImportEmployeesViewModel
+@{
+    ViewData["Title"] = "匯入資料";
+}
+
+<section class="page-head compact">
+    <div>
+        <span class="eyebrow">Import Excel</span>
+        <h1>匯入人員資料</h1>
+        <p>可上傳 `.xlsx`，也支援由本系統匯出的相容 `.xls` 檔案。</p>
+    </div>
+    <a class="btn btn-outline-dark" asp-action="Index">返回清單</a>
+</section>
+
+<section class="form-card wide-card">
+    <form asp-action="Import" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="mb-3">
+            <label asp-for="UploadFile" class="form-label"></label>
+            <input asp-for="UploadFile" class="form-control form-control-lg" accept=".xls,.xlsx" />
+            <span asp-validation-for="UploadFile" class="text-danger"></span>
+        </div>
+        <div class="helper-box">
+            <strong>欄位順序建議：</strong>
+            員工編號、姓名、部門、職稱、Email、電話、到職日、月薪、備註
+        </div>
+        <div class="d-flex gap-3 mt-4">
+            <button type="submit" class="btn btn-primary">開始匯入</button>
+            <a class="btn btn-outline-primary" asp-action="DownloadTemplate">下載範本</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

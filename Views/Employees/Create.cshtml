@@ -1,0 +1,18 @@
+@model EmployeeRecord
+@{
+    ViewData["Title"] = "新增員工";
+}
+
+<section class="page-head compact">
+    <div>
+        <span class="eyebrow">Create Employee</span>
+        <h1>新增人員資料</h1>
+    </div>
+    <a class="btn btn-outline-dark" asp-action="Index">返回清單</a>
+</section>
+
+<partial name="_EmployeeForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

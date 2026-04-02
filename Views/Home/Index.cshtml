@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "首頁";
+}
+
+<section class="hero-panel">
+    <div class="hero-copy">
+        <span class="eyebrow">Human Resource Database</span>
+        <h1>從帳號建立到 Excel 匯入匯出，一站完成人員資料管理</h1>
+        <p>
+            這套系統使用 C# 與 SQLite 建立，提供登入、註冊、人員資料維護，
+            並支援上傳 `xls` / `xlsx` 匯入，以及匯出 `xls` / `xlsx` / `Word` 報表。
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Login">立即登入</a>
+            <a class="btn btn-outline-light btn-lg" asp-controller="Account" asp-action="Register">建立帳號</a>
+        </div>
+    </div>
+    <div class="hero-card-grid">
+        <article class="feature-card">
+            <h3>登入 / 註冊</h3>
+            <p>帳號密碼驗證與 Cookie 登入流程。</p>
+        </article>
+        <article class="feature-card">
+            <h3>Excel 匯入</h3>
+            <p>支援 `xlsx` 與相容 `xls` 格式匯入資料表。</p>
+        </article>
+        <article class="feature-card">
+            <h3>報表匯出</h3>
+            <p>一鍵匯出 Excel 與 Word，方便交接與彙報。</p>
+        </article>
+    </div>
+</section>
